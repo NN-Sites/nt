@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אתר התבניות של נועם .נ.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&display=swap');
+        body { font-family: 'Assistant', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        pre { direction: ltr; text-align: left; scrollbar-width: thin; scrollbar-color: #475569 #1e293b; white-space: pre-wrap; word-break: break-all; }
+        .sidebar-item:hover { background-color: #1e293b; transition: 0.2s; }
+        #login-screen { position: fixed; inset: 0; background: #020617; z-index: 100; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col">
+
+<div id="login-screen">
+    <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 shadow-2xl w-96 text-center">
+        <div class="mb-6 text-4xl text-blue-500">🔒</div>
+        <h2 class="text-xl font-bold mb-6 text-white">כניסה למאגר הפרטי</h2>
+        <input type="password" id="pass-input" placeholder="סיסמה" class="bg-slate-800 border border-slate-700 text-white p-3 w-full rounded-lg mb-4 text-center focus:ring-2 focus:ring-blue-500 outline-none">
+        <button onclick="checkPassword()" class="bg-blue-600 text-white font-bold py-3 rounded-lg w-full hover:bg-blue-500 transition-all">פתח כספת</button>
+        <p id="err-msg" class="text-red-400 mt-4 text-sm hidden">סיסמה שגויה, נסה שוב.</p>
+    </div>
+</div>
+
+<header class="bg-slate-900 border-b border-slate-800 p-4 flex justify-between items-center shadow-md">
+    <div class="flex items-center gap-3">
+        <span class="bg-blue-600 p-2 rounded-lg text-xs font-bold uppercase tracking-widest text-white">Noam Vault</span>
+        <h1 class="text-lg font-bold">אתר התבניות של נועם .נ.</h1>
+    </div>
+    <div class="text-slate-400 text-sm italic">מחובר כעת</div>
+</header>
+
+<main class="flex flex-1 overflow-hidden">
+    <aside class="w-64 bg-slate-900 border-l border-slate-800 flex flex-col overflow-y-auto">
+        <div class="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">חבילות</div>
+        <nav id="menu" class="flex-1 px-2 space-y-1">
+            </nav>
+    </aside>
+
+    <section class="flex-1 flex flex-col bg-slate-950 p-6 overflow-hidden">
+        <div id="content-header" class="hidden flex justify-between items-center mb-4">
+            <h2 id="current-title" class="text-2xl font-bold text-blue-400"></h2>
+            <button onclick="copyCode()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-md text-sm flex items-center gap-2">
+                <span>📋 העתק הכל</span>
+            </button>
+        </div>
+
+        <div class="flex-1 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
+            <div class="bg-slate-800 px-4 py-2 text-xs font-mono text-slate-400 flex justify-between">
+                <span>Code Editor</span>
+                <span>HTML / CSS / JS</span>
+            </div>
+            <pre class="flex-1 p-6 overflow-auto text-sm leading-relaxed text-blue-300 font-mono"><code id="code-output"></code></pre>
+        </div>
+    </section>
+</main>
+
+<script>
+    const MY_SECRET = "1047"; // שנה את הסיסמה כאן
+
+    const myTemplates = [
+        {
+            id: "miniphone",
+            title: "מיניפון - דף מכירה מלא",
+            code: `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMobile Pro | הסמארטפון הקטן בעולם</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #0071e3; --bg: #000000; --card-bg: #121212; --text: #ffffff; --text-secondary: #a1a1a6; --accent: #34c759; }
+        body { font-family: 'Assistant', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        header { padding: 15px 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #222; text-align: center; }
+        .logo { font-size: 24px; font-weight: 700; }
+        .urgency-timer { background: linear-gradient(90deg, #ff3b30, #ff7f50); color: white; text-align: center; padding: 10px; font-weight: 700; font-size: 14px; }
+        .product-page { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; margin-top: 30px; }
+        .main-image { width: 100%; height: 500px; background-color: var(--card-bg); border-radius: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; }
+        .main-image img { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .details { display: flex; flex-direction: column; gap: 15px; }
+        .badge { background: rgba(52, 199, 89, 0.15); color: var(--accent); padding: 6px 14px; border-radius: 100px; font-size: 13px; width: fit-content; }
+        h1 { font-size: 42px; font-weight: 700; margin: 0; }
+        .price-tag { background: #1c1c1e; padding: 15px; border-radius: 16px; }
+        .price { font-size: 32px; font-weight: 700; }
+        .old-price { text-decoration: line-through; color: var(--text-secondary); margin-left: 10px; }
+        .buy-now-link { text-decoration: none; background: linear-gradient(180deg, var(--primary) 0%, #005bb7 100%); color: white; padding: 20px; font-size: 22px; font-weight: 700; border-radius: 16px; text-align: center; display: block; }
+    </style>
+</head>
+<body>
+    <header><div class="logo">MiniMobile Pro</div></header>
+    <div class="urgency-timer" id="timer">טוען מבצע...</div>
+    <div class="container">
+        <div class="product-page">
+            <div class="main-image"><img id="display-img" src="https://ae-pic-a1.aliexpress-media.com/kf/S7bd2290aca7d4e4689cebd6ba8b553120.jpg_960x960q75.jpg_.avif"></div>
+            <div class="details">
+                <div class="badge">🔥 מלאי מוגבל: נותרו 4 יחידות</div>
+                <h1>SERVO Ultra Mini <br><span style="color: var(--primary); font-size: 0.7em;">Android Edition</span></h1>
+                <div class="price-tag"><span class="old-price">₪299.90</span><span class="price">₪199.90</span></div>
+                <a href="#" class="buy-now-link">הזמן עכשיו - ₪199.90</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>`
+        },
+        {
+            id: "hero-dark",
+            title: "Hero - כותרת כהה",
+            code: `<section class="bg-black py-20">\n  <div class="max-w-4xl mx-auto text-center">\n    <h1 class="text-6xl font-extrabold text-white">כותרת מטורפת</h1>\n    <p class="text-gray-400 mt-4">תיאור מושלם לדף נחיתה.</p>\n  </div>\n</section>`
+        },
+        {
+            id: "contact-box",
+            title: "טופס צור קשר נקי",
+            code: `<div class="bg-white p-8 shadow-lg rounded-xl">\n  <h3 class="text-2xl mb-4">צור קשר</h3>\n  <input type="text" placeholder="שם" class="w-full border p-2 mb-2">\n  <button class="bg-blue-600 text-white w-full py-2">שליחה</button>\n</div>`
+        }
+    ];
+
+    function checkPassword() {
+        if(document.getElementById('pass-input').value === MY_SECRET) {
+            document.getElementById('login-screen').style.display = 'none';
+            initMenu();
+        } else {
+            document.getElementById('err-msg').classList.remove('hidden');
+        }
+    }
+
+    function initMenu() {
+        const menu = document.getElementById('menu');
+        myTemplates.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = "sidebar-item w-full text-right p-3 rounded-lg text-slate-300 hover:text-white flex items-center gap-2";
+            btn.innerHTML = `<span>📄</span> ${item.title}`;
+            btn.onclick = () => loadTemplate(item);
+            menu.appendChild(btn);
+        });
+    }
+
+    function loadTemplate(item) {
+        document.getElementById('content-header').classList.remove('hidden');
+        document.getElementById('current-title').innerText = item.title;
+        document.getElementById('code-output').innerText = item.code;
+    }
+
+    function copyCode() {
+        const text = document.getElementById('code-output').innerText;
+        navigator.clipboard.writeText(text);
+        alert("הקוד הועתק!");
+    }
+</script>
+
+</body>
+</html>
